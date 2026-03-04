@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>マーケットダッシュボード</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header class="header">
+        <h1 class="header__title">📊 マーケットダッシュボード</h1>
+        <div class="header__status">
+            <span class="update-indicator" id="updateIndicator">●</span>
+            <span id="lastUpdate">更新中...</span>
+        </div>
+    </header>
+
+    <main class="dashboard">
+        <!-- Market Status Panel -->
+        <section class="panel panel--status" id="marketStatus">
+            <h2 class="panel__title">🌍 市場ステータス</h2>
+            <div class="status-grid" id="statusGrid">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- Stock Indices Panel -->
+        <section class="panel" id="stockIndices">
+            <h2 class="panel__title">📈 株価指数</h2>
+            <div class="panel__content" id="stockIndicesContent">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- Forex Panel -->
+        <section class="panel" id="forex">
+            <h2 class="panel__title">💱 為替</h2>
+            <div class="panel__content" id="forexContent">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- Crypto Panel -->
+        <section class="panel" id="crypto">
+            <h2 class="panel__title">₿ 仮想通貨</h2>
+            <div class="panel__content" id="cryptoContent">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- Commodities Panel -->
+        <section class="panel" id="commodities">
+            <h2 class="panel__title">🛢️ コモディティ</h2>
+            <div class="panel__content" id="commoditiesContent">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Chart Modal -->
+    <div class="modal" id="chartModal">
+        <div class="modal__content">
+            <div class="modal__header">
+                <h3 class="modal__title" id="chartTitle">チャート</h3>
+                <button class="modal__close" id="closeModal">&times;</button>
+            </div>
+            <div class="modal__body">
+                <div class="chart-container">
+                    <canvas id="priceChart"></canvas>
+                </div>
+                <div class="period-selector">
+                    <button class="period-btn active" data-period="1d">1日</button>
+                    <button class="period-btn" data-period="1w">1週間</button>
+                    <button class="period-btn" data-period="1m">1ヶ月</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="data-service.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
